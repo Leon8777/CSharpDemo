@@ -7,4 +7,8 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Demo.CSharp.Todo.AppHost\Demo.CSharp.Todo.AppHost.ServiceDefaults\Demo.CSharp.Todo.AppHost.ServiceDefaults.csproj" />
+  </ItemGroup>
+
 </Project>
