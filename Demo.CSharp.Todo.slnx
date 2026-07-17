@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="Demo.CSharp.Todo.AppHost/Demo.CSharp.Todo.AppHost.AppHost/Demo.CSharp.Todo.AppHost.AppHost.csproj" Id="874b27f2-58f0-4fd0-8a49-a9f72570bbc1" />
   <Project Path="Demo.CSharp.Todo.AppHost/Demo.CSharp.Todo.AppHost.ServiceDefaults/Demo.CSharp.Todo.AppHost.ServiceDefaults.csproj" />
-  <Project Path="Demo.CSharp.Todo/Demo.CSharp.Todo.csproj" />
+  <Project Path="Demo.CSharp.Todo/Demo.CSharp.Todo.csproj" Id="d5e88fc2-0ef4-4491-8e38-d5cf19ce1aa8" />
 </Solution>
