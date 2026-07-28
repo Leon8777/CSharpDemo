@@ -1,0 +1,58 @@
+﻿@using Microsoft.AspNetCore.Authorization
+
+@page "/todo"
+@attribute [Authorize]
+
+<h3>Todo</h3>
+
+<div>
+    <table>
+        <tbody>
+            @foreach (var item in todoItems)
+            {
+                <tr>
+                    <td>
+                        <InputCheckbox @bind-Value="item.IsDone" />
+                    </td>
+                    <td>@item.Title</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div>
+    <InputText @bind-Value="NewTodoItem.Title" placeholder="New todo title" />
+    <button @onclick="AddTodoItem">Add</button>
+</div>
+
+@code {
+
+    private List<TodoItem> todoItems = new List<TodoItem>
+    {
+        new TodoItem { Title = "Learn Blazor", IsDone = false },
+        new TodoItem { Title = "Build a Blazor app", IsDone = false },
+        new TodoItem { Title = "Deploy the app", IsDone = false }
+    };
+
+    private readonly TodoItemInput NewTodoItem = new TodoItemInput();
+
+    class TodoItem
+    {
+        public required string Title { get; init; }
+        public bool IsDone { get; set; }
+    }
+
+    class TodoItemInput
+    {
+        public string? Title { get; set; }
+    }
+
+    private void AddTodoItem(MouseEventArgs args)
+    {
+        if (NewTodoItem.Title is not null)
+        {
+            todoItems.Add(new TodoItem { Title = NewTodoItem.Title, IsDone = false });
+            NewTodoItem.Title = null;
+        }
+    }
+}
